@@ -1,0 +1,17 @@
+{
+    "block":{
+         "name":"信息传递" ,
+         "block":"News" ,
+         "version":"1.0" ,
+         "type":"1" ,
+         "description":"信息传递" ,
+         "author":"吟游诗人" ,
+         "url":"http://www.timescenter.cn/"
+         },
+    "menu":[
+      
+    ], 
+    "install":"",
+    "unstall":"",
+    "upgrade":""
+}

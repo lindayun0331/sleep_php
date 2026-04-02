@@ -1,0 +1,99 @@
+ * Serving Flask app 'main'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.5.28:5002
+Press CTRL+C to quit
+ * Serving Flask app 'main'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.5.28:5002
+Press CTRL+C to quit
+Traceback (most recent call last):
+  File "/www/wwwroot/lightLocation/Run/main.py", line 7, in <module>
+    from flask import Flask, jsonify, request
+  File "/usr/local/lib/python3.10/dist-packages/flask/__init__.py", line 6, in <module>
+    from .app import Flask as Flask
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 28, in <module>
+    from . import cli
+  File "/usr/local/lib/python3.10/dist-packages/flask/cli.py", line 18, in <module>
+    from click.core import ParameterSource
+ImportError: cannot import name 'ParameterSource' from 'click.core' (/usr/local/lib/python3.10/dist-packages/click/core.py)
+Traceback (most recent call last):
+  File "/www/wwwroot/lightLocation/Run/main.py", line 7, in <module>
+    from flask import Flask, jsonify, request
+  File "/usr/local/lib/python3.10/dist-packages/flask/__init__.py", line 6, in <module>
+    from .app import Flask as Flask
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 28, in <module>
+    from . import cli
+  File "/usr/local/lib/python3.10/dist-packages/flask/cli.py", line 18, in <module>
+    from click.core import ParameterSource
+ImportError: cannot import name 'ParameterSource' from 'click.core' (/usr/local/lib/python3.10/dist-packages/click/core.py)
+Traceback (most recent call last):
+  File "/www/wwwroot/lightLocation/Run/main.py", line 7, in <module>
+    from flask import Flask, jsonify, request
+  File "/usr/local/lib/python3.10/dist-packages/flask/__init__.py", line 6, in <module>
+    from .app import Flask as Flask
+  File "/usr/local/lib/python3.10/dist-packages/flask/app.py", line 28, in <module>
+    from . import cli
+  File "/usr/local/lib/python3.10/dist-packages/flask/cli.py", line 18, in <module>
+    from click.core import ParameterSource
+ImportError: cannot import name 'ParameterSource' from 'click.core' (/usr/local/lib/python3.10/dist-packages/click/core.py)
+ * Serving Flask app 'main'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.5.28:5002
+Press CTRL+C to quit
+ * Serving Flask app 'main'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.5.28:5002
+Press CTRL+C to quit
+ * Serving Flask app 'main'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5004
+ * Running on http://192.168.5.28:5004
+Press CTRL+C to quit
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f2680550>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f2683cd0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e4760>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e5390>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f2683d60>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f2683400>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e46a0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e40d0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e5b40>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e6290>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f2683880>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f2683ac0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f2683010>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e59c0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e4310>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e4ee0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e4d30>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f2683130>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f2680fa0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e5270>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e54e0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e5e10>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e5de0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26e65f0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f2683c70>: Failed to establish a new connection: [Errno 111] Connection refused'))
+发送失败: HTTPConnectionPool(host='localhost', port=8787): Max retries exceeded with url: /web/develop/dataApi/Admin/get_sleepdata (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7704f26834c0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+ * Serving Flask app 'main'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5004
+ * Running on http://192.168.5.28:5004
+Press CTRL+C to quit

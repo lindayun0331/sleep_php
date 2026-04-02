@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>钉钉授权登陆</title>
+    <script src="https://g.alicdn.com/dingding/open-develop/1.6.9/dingtalk.js" charset="utf-8"></script>
+    <script type="text/javascript" src="http://g.alicdn.com/dingding/dingtalk-pc-api/2.3.1/index.js"></script>
+</head>
+<body>
+    
+<script>
+    
+</script>
+<div class="main" id="app">
+    <div class="video-box">
+        <video class="video-background" preload="auto" loop playsinline autoplay src="https://lf3-cdn-tos.bytescm.com/obj/eden-cn/lmeh7pfuho/campus/campus_intro_20200522.mp4" tabindex="-1" muted="muted"></video>
+        <div class="layer">
+            <!-- <img src="http://chengqige.com/svg/bytedance.svg" alt="bytedance"> -->
+            <div class="slogan" @click="onSubmit">
+                <div class="subtitle">第三方钉钉授权管理</div>
+                <div class="title">一次授权，应用免登</div>
+                <div class="try-btn">立即授权</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</body>
+<script src="/style/js/axios.min.js"></script>
+<!-- import Vue before Element -->
+<script src="/style/js/vue.min.js"></script>
+<script>
+    let access_code = '';
+    let is_dingtalkpc = 0;
+      new Vue({
+        el: '#app',
+        data: {
+            access_code:access_code,
+            is_dingtalkpc:is_dingtalkpc,
+        },
+  
+        methods: {
+        async onSubmit(){
+         let res = await axios({
+               method:'post',
+               url:'/dingtalk/loginin',
+               data:access_code
+           })
+           if(res.data.code=='002'){
+               if(is_dingtalkpc===1){
+                window.location.href="/web/develop/myAccount/Expressway/mobileHome" 
+               }else{
+                window.location.href="/web/develop/myAccount/Expressway/mobileHome" 
+               }
+           }
+           if(res.data.code=='003'){//如果系统中没存也让暂时进来
+               if(is_dingtalkpc===1){
+                window.location.href="/dingtalk/register?id="+res.data.id 
+               }else{
+                window.location.href="/dingtalk/register?id="+res.data.id
+               }
+           }
+            
+          },
+    
+        },
+        created: function () {
+            if(DingTalkPC.ua.isDesktop&&DingTalkPC.ua.isInDingTalk){
+			DingTalkPC.runtime.permission.requestAuthCode({
+				corpId: "ding3cc7e1506e204cb7ee0f45d8e4f7c288",
+				onSuccess: function(result) {
+                    access_code = result;
+                    is_dingtalkpc = 1;
+				},
+				onFail : function(err) {
+					alert('验证失败!');
+				}
+			});
+	} else {
+		dd.ready(function() {
+			dd.runtime.permission.requestAuthCode({
+				corpId: "ding3cc7e1506e204cb7ee0f45d8e4f7c288",
+				onSuccess: function(result) {
+				    console.log(result)
+                    access_code = result;
+					//钉钉手机跳转
+				    	//self.location="{php echo url("sub/sub/index",["block"=>"DingTalk","ac"=>"index"])}&code="+result.code;
+				},
+				onFail : function(err) {
+					document.write('验证失败');
+				}
+			});
+		});
+	}
+          }
+      })
+  </script>
+  <style>
+      * {
+    margin: 0;
+    padding: 0;
+}
+
+.video-box {
+    position: relative;
+    height: 100vh;
+    background-color: #C1CFF7;
+    /*进行视频裁剪*/
+    overflow: hidden;
+}
+
+.video-box .video-background {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    /*保证视频内容始终居中*/
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    /*保证视频充满屏幕*/
+    object-fit: cover;
+    min-height: 800px;
+}
+.layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(19, 60, 154, .2);
+}
+
+
+.slogan {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 684px;
+    color: white;
+    text-align: center;
+}
+.slogan .subtitle {
+    font-weight: 550;
+    font-size: 20px;
+    letter-spacing: 10px;
+    margin: 0 0 16px;
+}
+.slogan .title {
+    font-weight: 550;
+    font-size: 56px;
+    margin: 0 0 16px;
+}
+.slogan .try-btn {
+    position: relative;
+    left: 50%;
+    width: 156px;
+    height: 54px;
+    line-height: 54px;
+    margin-top: 40px;
+    margin-left: -78px;
+    color: #3370ff;
+    background: white;
+    text-align: center;
+    border-radius: 100px;
+    font-weight: 600;
+}
+@media (orientation: portrait) {
+    .slogan {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 684px;
+    color: white;
+    text-align: center;
+    }
+    .slogan .subtitle {
+        font-weight: 550;
+        font-size: 40px;
+        letter-spacing: 10px;
+        margin: 0 0 16px;
+    }
+    .slogan .title {
+        font-weight: 550;
+        font-size: 76px;
+        margin: 0 0 16px;
+    }
+    .slogan .try-btn {
+        position: relative;
+        left: 30%;
+        width: 400px;
+        height: 150px;
+        line-height: 150px;
+        margin-top: 30%;
+        margin-left: -45px;
+        color: #3370ff;
+        background: white;
+        text-align: center;
+        font-size: 60px;
+        border-radius: 100px;
+        font-weight: 600;
+    }
+}
+  </style>
+</html>

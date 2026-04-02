@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>登录界面</title>
+    <link rel="stylesheet" href="/style/css/login.css"><!--ceshipublic-->
+    <script type="text/javascript" src="/style/js/jquery.js"></script>  
+</head>
+<body>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var whei = window.innerWidth;
+        document.documentElement.style.fontSize = whei / 24 + 'px';
+        
+        window.addEventListener('resize', function() {
+            var whei = window.innerWidth;
+            document.documentElement.style.fontSize = whei / 24 + 'px';
+        });
+    });
+</script>
+<div class="main" id="app">
+    <div class="container">
+        <div class="white-section">
+           <img alt="" src="/style/img/logo.png" class="logo" />      
+           <h1>智慧照明系统</h1>
+           <img alt="" src="/style/img/line.png" class="line" />
+        </div>
+        <div class="red-section">    
+            <div class="content-right">
+                <div class="header-title">系统登录</div>
+                <div class="right-infp">
+                   <div class="right-infp-name">
+                    账号:<input type="text" v-model="form.mobile" placeholder="请输入账号" maxlength="12" required="" value="" autocomplete="off">
+                   </div>
+                   <div class="right-infp-name">
+                    密码:<input type="password" v-model="form.password" placeholder="请输入密码" autocomplete="off">
+                   </div>
+                   <div class="right-infp-btn" style="margin-left:20px">
+                    <button class="btn" @click="onSubmit">登录</button>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script src="/style/js/axios.min.js"></script>
+<!-- import Vue before Element -->
+<script src="/style/js/vue.min.js"></script>
+<!-- import JavaScript -->
+<script src="/style/js/index.js"></script>
+<script>
+      new Vue({
+        el: '#app',
+        data: {
+            form:{
+                mobile:'',
+                password:'',
+            }
+        },
+        methods: {
+          str2obj(str='{}'){
+            return JSON.parse(str);
+          },
+        async onSubmit(){
+         let res = await axios({
+               method:'post',
+               url:'/web/loginin',
+               data:this.form
+           })
+           if(res.data.code=='200'){
+          let obj=  JSON.parse(res.data.data.user)
+            //delete obj.accessToken; 
+            delete obj.oldpassword; 
+            sessionStorage.setItem("userinfo", JSON.stringify(obj));
+            window.location.href="/web/develop/home/Admin/show"
+           }else{
+            alert('信息错误!')
+           }
+          },  
+        },
+        created: function () {
+             
+          }
+      })
+  </script>
+</html>

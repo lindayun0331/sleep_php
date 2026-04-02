@@ -1,0 +1,215 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/style/css/index.css">
+    <title>Duang</title>
+<style>
+  .el-carousel__item h3 {
+    color: #475669;
+    font-size: 14px;
+    opacity: 0.75;
+    line-height: 150px;
+    margin: 0;
+  }
+
+  .el-carousel__item:nth-child(2n) {
+     background-color: #99a9bf;
+  }
+  
+  .el-carousel__item:nth-child(2n+1) {
+     background-color: #d3dce6;
+  }
+  #customers{
+  text-align:center;
+  margin:0 auto;}
+  .el-row{
+  margin-left:5%;
+  margin-right:5%;
+  }
+  .el-card{
+  width: auto;
+  margin-top:8px;
+  }
+  .el-input{
+  margin-bottom:8px;
+  }
+  
+  .el-button{
+  display:block;
+  text-align:center;
+  margin:0 auto;
+  width:100%;
+  
+  }
+  .title_name{
+  font-weight:700;
+  font-size:15px;
+  }
+  .title{
+  color: rgb(173, 169, 169);
+  }
+ .content{
+
+ }
+</style>
+</head>
+<body>
+
+  <div class="block" id="app">
+    <el-carousel height="350px">
+      <el-carousel-item v-for="(item,i) in imgurl" :key="i">
+       <img :src="item.src" class="banner" alt="轮播图"  style="width:100%; height:350px;margin-bottom:5px;">
+      </el-carousel-item>
+    </el-carousel>
+    <el-card class="box-card">
+<el-row  style="margin:0 auto; margin-top:30px;width:80%">
+  <el-col :span="12" class="content">
+  <el-col :span="8">
+  <span class="title_name" >姓名</span>
+  <el-divider ></el-divider>
+  </el-col>
+  
+  <el-col :span="15">
+  <span class="title">{{*user['name']*}}</span>
+  <el-divider ></el-divider>
+  </el-col>
+  </el-col>
+  
+  
+  
+  <el-col :span="12"  class="content">
+  <el-col :span="8">
+  <span class="title_name">手机</span>
+  <el-divider ></el-divider>
+  </el-col>
+   <el-col :span="15">
+   <span class="title" >{{*user['mobile']*}}</span>
+  <el-divider ></el-divider>
+  </el-col>
+  </el-col>
+  
+  <el-col :span="12" class="content">
+  <el-col :span="8">
+  <span class="title_name" >职务</span>
+  <el-divider ></el-divider>
+  </el-col>
+  
+  <el-col :span="15">
+  <span class="title">{{*user['title']*}}</span>
+  <el-divider ></el-divider>
+  </el-col>
+  </el-col>
+  
+  
+  
+  <el-col :span="12"  class="content">
+  <el-col :span="8">
+  <span class="title_name">工号</span>
+  <el-divider ></el-divider>
+  </el-col>
+   <el-col :span="15">
+   <span class="title" >{{*user['job_number']*}}</span>
+  <el-divider ></el-divider>
+  </el-col>
+  </el-col>
+  
+  
+  
+ <el-col :span="12" class="content">
+  <el-col :span="8">
+  <span class="title_name" >邮箱</span>
+  <el-divider ></el-divider>
+  </el-col>
+  
+  <el-col :span="15">
+  <span class="title">{{*user['email']*}}</span>
+  <el-divider ></el-divider>
+  </el-col>
+  </el-col>
+  
+  
+  
+  <el-col :span="12"  class="content">
+  <el-col :span="8">
+  <span class="title_name">办公室电话</span>
+  <el-divider ></el-divider>
+  </el-col>
+   <el-col :span="15">
+   <span class="title" >{{*user['telephone']*}}</span>
+  <el-divider ></el-divider>
+  </el-col>
+  </el-col>
+  
+   
+  
+  <el-col :span="12"  class="content">
+  <el-col :span="8">
+  <span class="title_name">工作地址</span>
+  <el-divider ></el-divider>
+  </el-col>
+   <el-col :span="15">
+   <span class="title" >&nbsp{{*user['work_place']*}}</span>
+  <el-divider ></el-divider>
+  </el-col>
+  </el-col> 
+   <el-col :span="24">
+    <el-col :span="24">
+
+   <span class="title_name">请输入系统绑定手机号</span><el-input v-model="mobile" placeholder="请输入内容"></el-input>
+       
+        <el-button type="primary" @click="onSubmit()">确认</el-button>
+  </el-col>
+ 
+  </el-col>
+  
+ </el-row > 
+ 
+</el-card>
+              
+  </div>
+</body>
+<script src="/style/js/axios.min.js"></script>
+<!-- import Vue before Element -->
+<script src="/style/js/vue.min.js"></script>
+<!-- import JavaScript -->
+<script src="/style/js/index.js"></script>
+<script>
+      new Vue({
+        el: '#app',
+        data: {
+        mobile: '',
+        id: '{{*user['id']*}}',
+        imgurl:[
+        {src: 'http://bpic.588ku.com/back_pic/05/32/20/295a1e2e31ec744.jpg' },
+        {src:'http://ku.90sjimg.com/back_pic/05/32/25/875a1e5f4621b92.jpg'},
+        {src:'http://bpic.588ku.com/back_pic/03/60/87/1857a6d16bc65f5.jpg'},
+        {src:'http://bpic.588ku.com/back_pic/05/51/29/415ae04de50a80a.jpg'}
+        
+        ],
+        },
+        methods: {
+         async onSubmit(){
+         let res = await axios({
+               method:'post',
+               url:'/dingtalk/registin',
+               data:{'mobile':this.mobile,'id':this.id}
+           })
+           if(res.data.code=='002'){
+               window.location.href="/dingtalk/develop/home/Unbounded/show" 
+           }
+           console.log(res.data)
+           if(res.data.code=='003'){//如果系统中没存也让暂时进来
+              alert('不存在此用户')
+           }
+            
+          },
+        },
+        created: function () {
+          }
+      })
+  </script>
+</html>
